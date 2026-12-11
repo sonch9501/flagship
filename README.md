@@ -2,12 +2,12 @@
 
 # FLAGSHIP
 
-**Your team's engineering knowledge — searchable by meaning, private by default.**
+**チームの技術ナレッジを、言葉が違っても見つかる場所に。データは手元から出さない。**
 
-A local-first knowledge base for engineers. Write notes, drop in PDFs and Word files,<br>
-and find them again even when you can't remember the exact words.
+エンジニアのためのローカルファーストなナレッジベース。<br>
+メモを書き、PDF や Word を放り込めば、正確な言葉を覚えていなくても探し出せます。
 
-[English](README.md) · [日本語](README.ja.md)
+[日本語](README.md) · [English](README.en.md)
 
 ![Version](https://img.shields.io/badge/version-0.5.0-0A84FF)
 ![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)
@@ -15,60 +15,60 @@ and find them again even when you can't remember the exact words.
 ![React](https://img.shields.io/badge/react-18-61DAFB?logo=react&logoColor=black)
 ![SQLite](https://img.shields.io/badge/storage-SQLite%20%2B%20sqlite--vec-003B57?logo=sqlite&logoColor=white)
 
-<img src="docs/assets/hero.jpg" alt="FLAGSHIP welcome screen" width="900">
+<img src="docs/assets/hero.jpg" alt="FLAGSHIP のようこそ画面" width="900">
 
 </div>
 
 ---
 
-## Why FLAGSHIP?
+## なぜ FLAGSHIP？
 
-Engineering knowledge ends up in chat threads, Word files, and someone's head. When you need the
-certificate renewal steps at 2 a.m., keyword search fails because you typed *"HTTPS key expiring"*
-and the note says *"SSL certificate renewal"*.
+技術ナレッジは、チャットの流れや Word ファイル、誰かの頭の中に散らばりがちです。
+深夜に証明書の更新手順が必要になっても、「HTTPSの鍵が切れそう」と検索した手順書のタイトルが
+「サーバー証明書の更新手順」なら、キーワード検索では見つかりません。
 
-FLAGSHIP fixes that with three ideas:
+FLAGSHIP は3つの考え方でこれを解決します。
 
-- **📝 One place for everything.** Markdown notes and imported documents (`.md` `.txt` `.pdf` `.docx` `.html`) live together.
-- **🔍 Search by meaning, not just words.** Hybrid search merges full-text (BM25) and vector search with RRF, so paraphrases still match.
-- **🔒 AI only when you want it.** Runs on `127.0.0.1`. Embeddings can be computed **on your Mac**, via **Ollama**, or via **OpenRouter**. A privacy switch blocks all external sending.
+- **📝 ぜんぶ一か所に。** Markdown のメモと取り込んだ資料（`.md` `.txt` `.pdf` `.docx` `.html`）を同じ場所で管理。
+- **🔍 言葉ではなく意味で検索。** 全文検索（BM25）とベクトル検索を RRF で統合したハイブリッド検索。言い換えでもヒットします。
+- **🔒 AI は使いたいときだけ。** `127.0.0.1` で動作。検索データの作成は **この Mac**／**Ollama**／**OpenRouter** から選択。プライバシー設定で外部送信を完全に止められます。
 
-No Docker. No database server. Double-click and it opens in your browser.
+Docker もデータベースサーバーも不要。ダブルクリックでブラウザに開きます。
 
-## Screenshots
+## スクリーンショット
 
-| Home (light) | Home (dark) |
+| ホーム（ライト） | ホーム（ダーク） |
 |---|---|
-| <img src="docs/assets/home-light.jpg" alt="Home, light mode"> | <img src="docs/assets/home-dark.jpg" alt="Home, dark mode"> |
-| **Search with highlights** | **Settings center (25 categories)** |
-| <img src="docs/assets/search.jpg" alt="Search results"> | <img src="docs/assets/settings.jpg" alt="Settings center"> |
+| <img src="docs/assets/home-light.jpg" alt="ホーム ライトモード"> | <img src="docs/assets/home-dark.jpg" alt="ホーム ダークモード"> |
+| **検索（ハイライト表示）** | **設定センター（25カテゴリ）** |
+| <img src="docs/assets/search.jpg" alt="検索結果"> | <img src="docs/assets/settings.jpg" alt="設定センター"> |
 
-## Features
+## 主な機能
 
 | | |
 |---|---|
-| **Knowledge** | Notes with auto-save, categories, tags, Markdown preview, trash & restore. Import files by drag & drop (up to 25 MB, Shift_JIS auto-detect). |
-| **Search** | SQLite FTS5 (trigram, works for Japanese) + [sqlite-vec](https://github.com/asg017/sqlite-vec) vectors in the **same DB file**. Indexing runs in the background and only re-embeds what changed. |
-| **AI providers** | OpenRouter (key tested before saving, model picker with pricing), Ollama (no API key, local), any OpenAI-compatible endpoint. |
-| **GUI — FLAGSHIP Liquid** | Vite + React + TypeScript with an Apple *Liquid Glass*-style design system. Light / dark, accent color, contrast and motion settings apply instantly. |
-| **CLI / TUI — FLAGSHIP Terminal** | Everything the GUI can do, scriptable. `--json` output for pipelines. |
-| **Safety** | Secrets encrypted at rest, masked in UI / logs / exports. One-click backups (ZIP with checksums), restore with automatic snapshot, settings rollback. 13-point system diagnostics. |
+| **ナレッジ** | 自動保存・カテゴリ・タグ・Markdown 表示・ゴミ箱と復元。資料はドラッグ＆ドロップで取り込み（25MBまで、Shift_JIS 自動判定）。 |
+| **検索** | SQLite FTS5（trigram・日本語対応）＋ [sqlite-vec](https://github.com/asg017/sqlite-vec) のベクトルを **同じDBファイル** に保存。検索データはバックグラウンドで作成し、変わったメモだけ再計算。 |
+| **AIサービス** | OpenRouter（保存前に接続テスト、料金付きモデル選択）、Ollama（APIキー不要・ローカル）、OpenAI 互換エンドポイント。 |
+| **GUI — FLAGSHIP Liquid** | Vite + React + TypeScript。Apple の *Liquid Glass* 風デザインシステム。ライト／ダーク・アクセントカラー・コントラスト・視覚効果を即時反映。 |
+| **CLI / TUI — FLAGSHIP Terminal** | GUI でできることはすべてコマンドでも。`--json` 出力でスクリプトに組み込めます。 |
+| **安全性** | 機密値は暗号化して保存し、画面・ログ・書き出しではマスク。ワンクリックのバックアップ（チェックサム付きZIP）、復元前の自動退避、設定変更の取り消し、13項目のシステム診断。 |
 
-## Quick start (macOS)
+## クイックスタート（macOS）
 
-**Requirements:** [`uv`](https://docs.astral.sh/uv/) (`brew install uv`) and Node.js 20+ (only to build the GUI once).
+**必要なもの：** [`uv`](https://docs.astral.sh/uv/)（`brew install uv`）、Node.js 20以上（GUI を一度ビルドするときだけ）
 
 ```bash
 git clone https://github.com/sonch9501/flagship.git
 cd flagship
-(cd frontend && npm ci && npm run build)   # build the GUI once
-open FLAGSHIP.command                      # starts Core and opens http://127.0.0.1:8790
+(cd frontend && npm ci && npm run build)   # GUI を一度だけビルド
+open FLAGSHIP.command                      # Core を起動し http://127.0.0.1:8790 を開く
 ```
 
-On first launch a setup wizard opens — the one-time setup code is filled in for you, so you only create an admin account.
-Stop with `FLAGSHIP を停止.command` ("Stop FLAGSHIP").
+初回はセットアップ画面が開きます。セットアップ用コードは自動で入力されるので、管理者アカウントを作るだけです。
+止めるときは `FLAGSHIP を停止.command`。
 
-> If macOS says the developer cannot be verified, right-click the `.command` file → **Open**.
+> 「開発元を確認できない」と表示されたら、`.command` ファイルを右クリック →「開く」。
 
 ## CLI
 
@@ -85,50 +85,50 @@ flagship search 証明書
 ```
 
 ```bash
-flagship note add "Rotate TLS certs" -c infra -t ssl      # add a note
-flagship import runbook.pdf                                # import a document
-flagship provider add ollama                               # connect a local LLM (no API key)
-flagship config set search.embedding_provider ollama       # turn on semantic search, locally
+flagship note add "証明書の更新" -c インフラ -t SSL       # メモを追加
+flagship import runbook.pdf                                # 資料を取り込む
+flagship provider add ollama                               # ローカルLLMを接続（APIキー不要）
+flagship config set search.embedding_provider ollama       # ローカルで意味検索をオンに
 flagship config set search.semantic true
-flagship doctor                                            # 13 health checks
-flagship                                                   # full-screen TUI
+flagship doctor                                            # 13項目の診断
+flagship                                                   # 全画面の TUI
 ```
 
-Full list: [`docs/CLI_COMMAND_REFERENCE.md`](docs/CLI_COMMAND_REFERENCE.md)
+コマンド一覧：[`docs/CLI_COMMAND_REFERENCE.md`](docs/CLI_COMMAND_REFERENCE.md)
 
-## Architecture
+## アーキテクチャ
 
 ```text
- FLAGSHIP Liquid (GUI)    FLAGSHIP Terminal (CLI/TUI)    scripts / MCP
+ FLAGSHIP Liquid (GUI)    FLAGSHIP Terminal (CLI/TUI)    スクリプト / MCP
           │                         │                          │
           └──────────── REST /api/v1 (+ SSE) ──────────────────┘
                                     │
                          FLAGSHIP Core (FastAPI)
-      Settings registry · Auth/RBAC · Audit · Knowledge · Search · Backup · Diagnostics
+      設定レジストリ・認証/権限・監査・ナレッジ・検索・バックアップ・診断
                                     │
-               SQLite (FTS5 full-text + sqlite-vec vectors) · file storage
+               SQLite（FTS5 全文検索 + sqlite-vec ベクトル）・ファイル保存
 ```
 
-- GUI and CLI share **one** backend, database and settings. The CLI never touches the DB directly.
-- A single schema (`shared/schemas/settings.registry.json`) drives GUI forms, CLI type conversion and server validation.
-- All UI strings live in `shared/locales/{ja,en}.json`.
+- GUI と CLI は **同じ** バックエンド・DB・設定を使います。CLI が DB に直接触ることはありません。
+- 1つのスキーマ（`shared/schemas/settings.registry.json`）から GUI のフォーム、CLI の型変換、サーバーの検証を行います。
+- 表示文言はすべて `shared/locales/{ja,en}.json` に集約。
 
-More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+詳しくは [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 
-## Roadmap
+## ロードマップ
 
-- [x] Settings, auth, setup wizard, diagnostics
-- [x] Liquid Glass GUI + macOS launcher
-- [x] Notes, import, full-text search, OpenRouter
-- [x] Backup / restore / settings rollback
-- [x] Semantic search (sqlite-vec) + Ollama
-- [ ] Auto-update
-- [ ] Agents & MCP integrations
-- [ ] Windows / Linux installers
+- [x] 設定・認証・セットアップウィザード・診断
+- [x] Liquid Glass GUI ＋ Mac ランチャー
+- [x] メモ・資料取り込み・全文検索・OpenRouter
+- [x] バックアップ・復元・設定の取り消し
+- [x] 意味検索（sqlite-vec）＋ Ollama
+- [ ] 自動アップデート
+- [ ] エージェント・MCP 連携
+- [ ] Windows / Linux インストーラー
 
-See [`CHANGELOG.md`](CHANGELOG.md) for details.
+詳細は [`CHANGELOG.md`](CHANGELOG.md)
 
-## Development
+## 開発
 
 ```bash
 cd backend  && uv run --python 3.12 uvicorn --factory app.main:get_app --port 8790 --reload
@@ -136,8 +136,8 @@ cd frontend && npm install && npm run dev
 cd backend  && uv run pytest
 ```
 
-## Contributing
+## コントリビュート
 
-Issues and pull requests are welcome. If FLAGSHIP is useful to you, a ⭐ helps others find it.
+Issue・Pull Request 歓迎です。役に立ったら ⭐ をもらえると、ほかの人にも届きやすくなります。
 
-> **Notes:** The UI ships in Japanese and English (Settings → General → Display language). The Liquid Glass refraction effect needs a Chromium-based browser; Safari falls back to frosted glass.
+> **補足：** 画面は日本語と英語に対応（設定 → 一般 → 表示言語）。Liquid Glass の屈折効果は Chromium 系ブラウザで有効で、Safari ではすりガラス表示になります。
