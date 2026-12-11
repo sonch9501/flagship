@@ -1,0 +1,1136 @@
+{
+  "$comment": "FLAGSHIP 設定レジストリ（正本）。GUI・CLI・Core はすべてこのファイルを唯一の定義として扱う。表示文言は shared/locales を参照。",
+  "schema_version": 1,
+  "scopes": [
+    {
+      "id": "system",
+      "precedence": 1
+    },
+    {
+      "id": "user",
+      "precedence": 2
+    },
+    {
+      "id": "device",
+      "precedence": 3
+    }
+  ],
+  "modes": [
+    "essential",
+    "professional",
+    "expert"
+  ],
+  "categories": [
+    {
+      "id": "general",
+      "order": 1
+    },
+    {
+      "id": "appearance",
+      "order": 2
+    },
+    {
+      "id": "display",
+      "order": 3
+    },
+    {
+      "id": "accessibility",
+      "order": 4
+    },
+    {
+      "id": "workspace",
+      "order": 5
+    },
+    {
+      "id": "editor",
+      "order": 6
+    },
+    {
+      "id": "search",
+      "order": 7
+    },
+    {
+      "id": "ai_providers",
+      "order": 8
+    },
+    {
+      "id": "model_routing",
+      "order": 9
+    },
+    {
+      "id": "rag",
+      "order": 10
+    },
+    {
+      "id": "opencode",
+      "order": 11
+    },
+    {
+      "id": "agents",
+      "order": 12
+    },
+    {
+      "id": "api_mcp",
+      "order": 13
+    },
+    {
+      "id": "automation",
+      "order": 14
+    },
+    {
+      "id": "notifications",
+      "order": 15
+    },
+    {
+      "id": "storage",
+      "order": 16
+    },
+    {
+      "id": "backup",
+      "order": 17
+    },
+    {
+      "id": "security",
+      "order": 18
+    },
+    {
+      "id": "privacy",
+      "order": 19
+    },
+    {
+      "id": "network",
+      "order": 20
+    },
+    {
+      "id": "performance",
+      "order": 21
+    },
+    {
+      "id": "cli",
+      "order": 22
+    },
+    {
+      "id": "diagnostics",
+      "order": 23
+    },
+    {
+      "id": "updates",
+      "order": 24
+    },
+    {
+      "id": "about",
+      "order": 25
+    }
+  ],
+  "settings": [
+    {
+      "key": "general.ui_mode",
+      "category": "general",
+      "type": {
+        "type": "string",
+        "enum": [
+          "essential",
+          "professional",
+          "expert"
+        ]
+      },
+      "default": "essential",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": "essential",
+      "effects": []
+    },
+    {
+      "key": "general.language",
+      "category": "general",
+      "type": {
+        "type": "string",
+        "enum": [
+          "ja",
+          "en"
+        ]
+      },
+      "default": "ja",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": "ja",
+      "effects": []
+    },
+    {
+      "key": "general.timezone",
+      "category": "general",
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "default": "Asia/Tokyo",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "general.startup_view",
+      "category": "general",
+      "type": {
+        "type": "string",
+        "enum": [
+          "home",
+          "search",
+          "notes"
+        ]
+      },
+      "default": "home",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "appearance.theme",
+      "category": "appearance",
+      "type": {
+        "type": "string",
+        "enum": [
+          "system",
+          "light",
+          "dark",
+          "oled_black"
+        ]
+      },
+      "default": "system",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": "system",
+      "effects": []
+    },
+    {
+      "key": "appearance.liquid_glass",
+      "category": "appearance",
+      "type": {
+        "type": "boolean"
+      },
+      "default": true,
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": true,
+      "effects": []
+    },
+    {
+      "key": "appearance.glass_opacity",
+      "category": "appearance",
+      "type": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "default": 65,
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": 65,
+      "effects": []
+    },
+    {
+      "key": "appearance.accent_color",
+      "category": "appearance",
+      "type": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      },
+      "default": "#0A84FF",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "display.hdr",
+      "category": "display",
+      "type": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "on",
+          "off"
+        ]
+      },
+      "default": "auto",
+      "mode": "professional",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": "auto",
+      "effects": []
+    },
+    {
+      "key": "display.color_space",
+      "category": "display",
+      "type": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "srgb",
+          "display_p3"
+        ]
+      },
+      "default": "auto",
+      "mode": "professional",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": "auto",
+      "effects": []
+    },
+    {
+      "key": "display.animation",
+      "category": "display",
+      "type": {
+        "type": "string",
+        "enum": [
+          "full",
+          "reduced",
+          "off"
+        ]
+      },
+      "default": "full",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "accessibility.text_scale",
+      "category": "accessibility",
+      "type": {
+        "type": "number",
+        "minimum": 0.8,
+        "maximum": 2.0
+      },
+      "default": 1.0,
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": 1.0,
+      "effects": []
+    },
+    {
+      "key": "accessibility.high_contrast",
+      "category": "accessibility",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "accessibility.reduce_motion",
+      "category": "accessibility",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "workspace.default_category",
+      "category": "workspace",
+      "type": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "default": "inbox",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user"
+      ],
+      "effects": []
+    },
+    {
+      "key": "editor.autosave",
+      "category": "editor",
+      "type": {
+        "type": "boolean"
+      },
+      "default": true,
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user"
+      ],
+      "recommended": true,
+      "effects": []
+    },
+    {
+      "key": "editor.autosave_interval_sec",
+      "category": "editor",
+      "type": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 600
+      },
+      "default": 15,
+      "mode": "professional",
+      "scopes": [
+        "system",
+        "user"
+      ],
+      "recommended": 15,
+      "effects": []
+    },
+    {
+      "key": "editor.line_numbers",
+      "category": "editor",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "professional",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "search.max_results",
+      "category": "search",
+      "type": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "default": 20,
+      "mode": "professional",
+      "scopes": [
+        "system",
+        "user"
+      ],
+      "recommended": 20,
+      "effects": []
+    },
+    {
+      "key": "search.scope",
+      "category": "search",
+      "type": {
+        "type": "string",
+        "enum": [
+          "all",
+          "notes",
+          "documents"
+        ]
+      },
+      "default": "all",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user"
+      ],
+      "effects": []
+    },
+    {
+      "key": "search.semantic",
+      "category": "search",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "essential",
+      "scopes": [
+        "system"
+      ],
+      "recommended": true,
+      "effects": [
+        "reindex"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "search.embedding_provider",
+      "category": "search",
+      "type": {
+        "type": "string",
+        "enum": [
+          "local",
+          "ollama",
+          "openrouter"
+        ]
+      },
+      "default": "local",
+      "mode": "essential",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "local",
+      "effects": [
+        "reindex"
+      ],
+      "danger": {
+        "when_value_in": [
+          "openrouter"
+        ]
+      },
+      "admin_only": true
+    },
+    {
+      "key": "search.embedding_model_local",
+      "category": "search",
+      "type": {
+        "type": "string",
+        "enum": [
+          "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+          "intfloat/multilingual-e5-large"
+        ]
+      },
+      "default": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "effects": [
+        "reindex"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "search.embedding_model_ollama",
+      "category": "search",
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9._:/-]+$"
+      },
+      "default": "bge-m3",
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "bge-m3",
+      "effects": [
+        "reindex"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "search.embedding_model_openrouter",
+      "category": "search",
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "default": "openai/text-embedding-3-small",
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "openai/text-embedding-3-small",
+      "effects": [
+        "reindex"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "ai_providers.enabled",
+      "category": "ai_providers",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "essential",
+      "scopes": [
+        "system"
+      ],
+      "effects": []
+    },
+    {
+      "key": "ai_providers.monthly_budget_usd",
+      "category": "ai_providers",
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "default": null,
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "effects": []
+    },
+    {
+      "key": "model_routing.strategy",
+      "category": "model_routing",
+      "type": {
+        "type": "string",
+        "enum": [
+          "balanced",
+          "quality",
+          "speed",
+          "cost",
+          "privacy"
+        ]
+      },
+      "default": "balanced",
+      "mode": "professional",
+      "scopes": [
+        "system",
+        "user"
+      ],
+      "recommended": "balanced",
+      "effects": []
+    },
+    {
+      "key": "rag.top_k",
+      "category": "rag",
+      "type": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "default": 5,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 5,
+      "effects": []
+    },
+    {
+      "key": "rag.chunk_size",
+      "category": "rag",
+      "type": {
+        "type": "integer",
+        "minimum": 128,
+        "maximum": 8192
+      },
+      "default": 800,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 800,
+      "effects": [
+        "reindex"
+      ]
+    },
+    {
+      "key": "rag.chunk_overlap",
+      "category": "rag",
+      "type": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2048
+      },
+      "default": 100,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 100,
+      "effects": [
+        "reindex"
+      ]
+    },
+    {
+      "key": "opencode.endpoint",
+      "category": "opencode",
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^https?://"
+      },
+      "default": null,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "effects": []
+    },
+    {
+      "key": "opencode.execution_permission",
+      "category": "opencode",
+      "type": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "approve_each",
+          "workspace_only"
+        ]
+      },
+      "default": "approve_each",
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "approve_each",
+      "effects": [],
+      "danger": {
+        "when_value_in": [
+          "workspace_only"
+        ]
+      }
+    },
+    {
+      "key": "agents.approval_policy",
+      "category": "agents",
+      "type": {
+        "type": "string",
+        "enum": [
+          "always",
+          "sensitive_only"
+        ]
+      },
+      "default": "always",
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "always",
+      "effects": [],
+      "danger": {
+        "when_value_in": [
+          "sensitive_only"
+        ]
+      }
+    },
+    {
+      "key": "api_mcp.token_ttl_days",
+      "category": "api_mcp",
+      "type": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 365
+      },
+      "default": 30,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 30,
+      "effects": []
+    },
+    {
+      "key": "automation.enabled",
+      "category": "automation",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "effects": []
+    },
+    {
+      "key": "notifications.enabled",
+      "category": "notifications",
+      "type": {
+        "type": "boolean"
+      },
+      "default": true,
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "storage.data_dir",
+      "category": "storage",
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": "./data",
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "effects": [
+        "restart"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "backup.enabled",
+      "category": "backup",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "essential",
+      "scopes": [
+        "system"
+      ],
+      "recommended": true,
+      "effects": [],
+      "admin_only": true
+    },
+    {
+      "key": "backup.frequency",
+      "category": "backup",
+      "type": {
+        "type": "string",
+        "enum": [
+          "daily",
+          "weekly"
+        ]
+      },
+      "default": "daily",
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "daily",
+      "effects": [],
+      "admin_only": true
+    },
+    {
+      "key": "backup.retention_days",
+      "category": "backup",
+      "type": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3650
+      },
+      "default": 30,
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 30,
+      "effects": [],
+      "admin_only": true
+    },
+    {
+      "key": "security.session_timeout_min",
+      "category": "security",
+      "type": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 1440
+      },
+      "default": 60,
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 60,
+      "effects": [],
+      "admin_only": true
+    },
+    {
+      "key": "security.require_mfa",
+      "category": "security",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": true,
+      "effects": [],
+      "danger": {
+        "when_value_in": [
+          false
+        ]
+      },
+      "admin_only": true
+    },
+    {
+      "key": "privacy.external_ai_sending",
+      "category": "privacy",
+      "type": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "ask",
+          "allowed"
+        ]
+      },
+      "default": "ask",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user"
+      ],
+      "recommended": "ask",
+      "effects": [],
+      "danger": {
+        "when_value_in": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "key": "privacy.telemetry",
+      "category": "privacy",
+      "type": {
+        "type": "boolean"
+      },
+      "default": false,
+      "mode": "essential",
+      "scopes": [
+        "system"
+      ],
+      "recommended": false,
+      "effects": [],
+      "admin_only": true
+    },
+    {
+      "key": "network.proxy_url",
+      "category": "network",
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^https?://"
+      },
+      "default": null,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "effects": [
+        "restart"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "network.proxy_password",
+      "category": "network",
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 512
+      },
+      "default": null,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "effects": [],
+      "secret": true,
+      "admin_only": true
+    },
+    {
+      "key": "network.timeout_sec",
+      "category": "network",
+      "type": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300
+      },
+      "default": 30,
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 30,
+      "effects": [],
+      "admin_only": true
+    },
+    {
+      "key": "network.tls_verify",
+      "category": "network",
+      "type": {
+        "type": "boolean"
+      },
+      "default": true,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": true,
+      "effects": [],
+      "danger": {
+        "when_value_in": [
+          false
+        ]
+      },
+      "admin_only": true
+    },
+    {
+      "key": "performance.cache_size_mb",
+      "category": "performance",
+      "type": {
+        "type": "integer",
+        "minimum": 16,
+        "maximum": 8192
+      },
+      "default": 256,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 256,
+      "effects": [
+        "restart"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "performance.max_concurrency",
+      "category": "performance",
+      "type": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64
+      },
+      "default": 4,
+      "mode": "expert",
+      "scopes": [
+        "system"
+      ],
+      "recommended": 4,
+      "effects": [
+        "restart"
+      ],
+      "admin_only": true
+    },
+    {
+      "key": "cli.theme",
+      "category": "cli",
+      "type": {
+        "type": "string",
+        "enum": [
+          "titanium_dark",
+          "silver_light",
+          "oled_black"
+        ]
+      },
+      "default": "titanium_dark",
+      "mode": "essential",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "effects": []
+    },
+    {
+      "key": "cli.output_format",
+      "category": "cli",
+      "type": {
+        "type": "string",
+        "enum": [
+          "rich",
+          "plain",
+          "json"
+        ]
+      },
+      "default": "rich",
+      "mode": "professional",
+      "scopes": [
+        "system",
+        "user",
+        "device"
+      ],
+      "recommended": "rich",
+      "effects": []
+    },
+    {
+      "key": "updates.channel",
+      "category": "updates",
+      "type": {
+        "type": "string",
+        "enum": [
+          "stable",
+          "beta"
+        ]
+      },
+      "default": "stable",
+      "mode": "professional",
+      "scopes": [
+        "system"
+      ],
+      "recommended": "stable",
+      "effects": [],
+      "admin_only": true
+    },
+    {
+      "key": "updates.auto_check",
+      "category": "updates",
+      "type": {
+        "type": "boolean"
+      },
+      "default": true,
+      "mode": "essential",
+      "scopes": [
+        "system"
+      ],
+      "recommended": true,
+      "effects": [],
+      "admin_only": true
+    }
+  ]
+}

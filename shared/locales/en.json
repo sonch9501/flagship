@@ -1,0 +1,579 @@
+{
+  "categories": {
+    "general": "General",
+    "appearance": "Appearance",
+    "display": "Display",
+    "accessibility": "Accessibility",
+    "workspace": "Filing",
+    "editor": "Editor",
+    "search": "Search",
+    "ai_providers": "AI Providers",
+    "model_routing": "Model Routing",
+    "rag": "RAG",
+    "opencode": "OpenCode",
+    "agents": "Agents",
+    "api_mcp": "API & MCP",
+    "automation": "Automation",
+    "notifications": "Notifications",
+    "storage": "Storage",
+    "backup": "Backup & Restore",
+    "security": "Security",
+    "privacy": "Privacy",
+    "network": "Network",
+    "performance": "Performance",
+    "cli": "CLI & Terminal",
+    "diagnostics": "Diagnostics",
+    "updates": "Updates",
+    "about": "About FLAGSHIP"
+  },
+  "settings": {
+    "general.ui_mode": {
+      "label": "Experience mode",
+      "description": "Essential, Professional or Expert. Changing modes never relaxes security.",
+      "options": {
+        "essential": "Essential",
+        "professional": "Professional",
+        "expert": "Expert"
+      }
+    },
+    "general.language": {
+      "label": "Language",
+      "description": "Display language.",
+      "options": {
+        "ja": "日本語",
+        "en": "English"
+      }
+    },
+    "general.timezone": {
+      "label": "Time zone",
+      "description": "Used for dates and schedules."
+    },
+    "general.startup_view": {
+      "label": "Startup view",
+      "description": "Screen shown on launch.",
+      "options": {
+        "home": "Home",
+        "search": "Search",
+        "notes": "Notes"
+      }
+    },
+    "appearance.theme": {
+      "label": "Theme",
+      "description": "Light, dark, OLED black or follow system.",
+      "options": {
+        "system": "Auto",
+        "light": "Light",
+        "dark": "Dark",
+        "oled_black": "OLED Black"
+      }
+    },
+    "appearance.liquid_glass": {
+      "label": "Liquid Glass effect",
+      "description": "Adds translucency and depth to navigation."
+    },
+    "appearance.glass_opacity": {
+      "label": "Glass opacity",
+      "description": "Higher values are less transparent."
+    },
+    "appearance.accent_color": {
+      "label": "Accent color",
+      "description": "Color for buttons and selections."
+    },
+    "display.hdr": {
+      "label": "HDR",
+      "description": "High dynamic range rendering.",
+      "options": {
+        "auto": "Auto",
+        "on": "On",
+        "off": "Off"
+      }
+    },
+    "display.color_space": {
+      "label": "Color space",
+      "description": "sRGB or Display P3.",
+      "options": {
+        "auto": "Auto",
+        "srgb": "sRGB",
+        "display_p3": "Display P3"
+      }
+    },
+    "display.animation": {
+      "label": "Animation",
+      "description": "Amount of motion.",
+      "options": {
+        "full": "Full",
+        "reduced": "Reduced",
+        "off": "Off"
+      }
+    },
+    "accessibility.text_scale": {
+      "label": "Text size",
+      "description": "Scales all text."
+    },
+    "accessibility.high_contrast": {
+      "label": "Increase contrast",
+      "description": "Stronger contrast."
+    },
+    "accessibility.reduce_motion": {
+      "label": "Reduce motion",
+      "description": "Minimizes motion and translucency."
+    },
+    "workspace.default_category": {
+      "label": "Default category",
+      "description": "Where new notes are filed."
+    },
+    "editor.autosave": {
+      "label": "Autosave",
+      "description": "Saves while typing."
+    },
+    "editor.autosave_interval_sec": {
+      "label": "Autosave interval (sec)",
+      "description": "Shorter is safer but heavier."
+    },
+    "editor.line_numbers": {
+      "label": "Line numbers",
+      "description": "Show line numbers."
+    },
+    "search.max_results": {
+      "label": "Max results",
+      "description": "Results per search."
+    },
+    "search.scope": {
+      "label": "Search scope",
+      "description": "What to search.",
+      "options": {
+        "all": "All",
+        "notes": "Notes",
+        "documents": "Documents"
+      }
+    },
+    "ai_providers.enabled": {
+      "label": "Enable AI",
+      "description": "Notes and search work without AI."
+    },
+    "ai_providers.monthly_budget_usd": {
+      "label": "Monthly budget (USD)",
+      "description": "Caps AI spending. Empty = no cap."
+    },
+    "model_routing.strategy": {
+      "label": "Routing strategy",
+      "description": "Prefer quality, speed, cost or privacy.",
+      "options": {
+        "balanced": "Balanced",
+        "quality": "Quality",
+        "speed": "Speed",
+        "cost": "Cost",
+        "privacy": "Privacy"
+      }
+    },
+    "rag.top_k": {
+      "label": "Top-K",
+      "description": "Number of chunks retrieved."
+    },
+    "rag.chunk_size": {
+      "label": "Chunk size",
+      "description": "Requires reindex."
+    },
+    "rag.chunk_overlap": {
+      "label": "Chunk overlap",
+      "description": "Requires reindex."
+    },
+    "opencode.endpoint": {
+      "label": "OpenCode endpoint",
+      "description": "OpenCode server URL."
+    },
+    "opencode.execution_permission": {
+      "label": "Execution permission",
+      "description": "How agent commands are approved.",
+      "options": {
+        "disabled": "Never run",
+        "approve_each": "Approve each",
+        "workspace_only": "Auto in project folder"
+      }
+    },
+    "agents.approval_policy": {
+      "label": "Approval policy",
+      "description": "When agents must ask first.",
+      "options": {
+        "always": "Always ask",
+        "sensitive_only": "Sensitive only"
+      }
+    },
+    "api_mcp.token_ttl_days": {
+      "label": "API token TTL (days)",
+      "description": "Lifetime of API tokens."
+    },
+    "automation.enabled": {
+      "label": "Automation",
+      "description": "Enable schedules and triggers."
+    },
+    "notifications.enabled": {
+      "label": "Notifications",
+      "description": "Show notifications."
+    },
+    "storage.data_dir": {
+      "label": "Data directory",
+      "description": "Where data is stored."
+    },
+    "backup.enabled": {
+      "label": "Automatic backup",
+      "description": "Create backups automatically."
+    },
+    "backup.frequency": {
+      "label": "Backup frequency",
+      "description": "How often to back up.",
+      "options": {
+        "daily": "Daily",
+        "weekly": "Weekly"
+      }
+    },
+    "backup.retention_days": {
+      "label": "Retention (days)",
+      "description": "Days to keep backups."
+    },
+    "security.session_timeout_min": {
+      "label": "Session timeout (min)",
+      "description": "Idle logout."
+    },
+    "security.require_mfa": {
+      "label": "Require MFA",
+      "description": "Require multi-factor sign-in."
+    },
+    "privacy.external_ai_sending": {
+      "label": "External AI sending",
+      "description": "Whether content may be sent to external AI.",
+      "options": {
+        "disabled": "Never",
+        "ask": "Ask each time",
+        "allowed": "Allow"
+      }
+    },
+    "privacy.telemetry": {
+      "label": "Telemetry",
+      "description": "Send anonymous usage data."
+    },
+    "network.proxy_url": {
+      "label": "Proxy URL",
+      "description": "HTTP(S) proxy."
+    },
+    "network.proxy_password": {
+      "label": "Proxy password",
+      "description": "Write-only; never displayed."
+    },
+    "network.timeout_sec": {
+      "label": "Timeout (sec)",
+      "description": "Network timeout."
+    },
+    "network.tls_verify": {
+      "label": "TLS verification",
+      "description": "Keep enabled."
+    },
+    "performance.cache_size_mb": {
+      "label": "Cache size (MB)",
+      "description": "Cache size."
+    },
+    "performance.max_concurrency": {
+      "label": "Max concurrency",
+      "description": "Parallel jobs."
+    },
+    "cli.theme": {
+      "label": "CLI theme",
+      "description": "Terminal color theme.",
+      "options": {
+        "titanium_dark": "Titanium Dark",
+        "silver_light": "Silver Light",
+        "oled_black": "OLED Black"
+      }
+    },
+    "cli.output_format": {
+      "label": "CLI output format",
+      "description": "rich, plain or json.",
+      "options": {
+        "rich": "Rich",
+        "plain": "Plain",
+        "json": "JSON"
+      }
+    },
+    "updates.channel": {
+      "label": "Update channel",
+      "description": "stable or beta.",
+      "options": {
+        "stable": "Stable",
+        "beta": "Beta"
+      }
+    },
+    "updates.auto_check": {
+      "label": "Auto-check updates",
+      "description": "Check for updates automatically."
+    },
+    "search.semantic": {
+      "label": "Semantic search (vectors)",
+      "description": "Finds notes with similar meaning even when the words differ. Turning it on builds the search index."
+    },
+    "search.embedding_provider": {
+      "label": "Where to build the index",
+      "description": "This Mac keeps data local and free. Ollama uses this Mac's Ollama. OpenRouter is more accurate but sends text externally.",
+      "options": {
+        "local": "This Mac",
+        "ollama": "Ollama",
+        "openrouter": "OpenRouter"
+      }
+    },
+    "search.embedding_model_local": {
+      "label": "Local model",
+      "description": "Downloaded on first use (about 200 MB – 2 GB).",
+      "options": {
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": "MiniLM-L12 (light, recommended)",
+        "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": "MPNet (medium)",
+        "intfloat/multilingual-e5-large": "E5 Large (accurate, heavy)"
+      }
+    },
+    "search.embedding_model_ollama": {
+      "label": "Ollama model",
+      "description": "Embedding model name. bge-m3 is recommended for Japanese."
+    },
+    "search.embedding_model_openrouter": {
+      "label": "OpenRouter model",
+      "description": "Embedding model ID."
+    }
+  },
+  "errors": {
+    "auth.required": {
+      "title": "Sign-in required",
+      "cause": "Not signed in or the session expired.",
+      "resolution": "Sign in again."
+    },
+    "auth.invalid_credentials": {
+      "title": "Sign-in failed",
+      "cause": "Username or password may be incorrect.",
+      "resolution": "Check and try again."
+    },
+    "auth.forbidden": {
+      "title": "Not permitted",
+      "cause": "Administrator permission is required.",
+      "resolution": "Ask an administrator."
+    },
+    "setup.already_initialized": {
+      "title": "Already set up",
+      "cause": "Initial setup has already run.",
+      "resolution": "Sign in to continue."
+    },
+    "setup.invalid_token": {
+      "title": "Invalid setup code",
+      "cause": "The code may be mistyped or expired.",
+      "resolution": "Check the setup code shown by the server."
+    },
+    "setup.required": {
+      "title": "Setup required",
+      "cause": "FLAGSHIP has not been set up.",
+      "resolution": "Run setup (flagship setup)."
+    },
+    "settings.unknown_key": {
+      "title": "Unknown setting",
+      "cause": "The setting does not exist.",
+      "resolution": "Check the setting name."
+    },
+    "settings.invalid_value": {
+      "title": "Invalid value",
+      "cause": "The value is out of range or malformed.",
+      "resolution": "Enter a value within the allowed range."
+    },
+    "settings.scope_not_allowed": {
+      "title": "Scope not allowed",
+      "cause": "This setting cannot be set at that scope.",
+      "resolution": "Choose another scope."
+    },
+    "settings.locked_by_policy": {
+      "title": "Locked by policy",
+      "cause": "An administrator has locked this setting.",
+      "resolution": "Ask an administrator."
+    },
+    "settings.confirmation_required": {
+      "title": "Confirmation required",
+      "cause": "This change has significant impact.",
+      "resolution": "Review and retry with confirmation."
+    },
+    "settings.version_conflict": {
+      "title": "Version conflict",
+      "cause": "Settings changed elsewhere.",
+      "resolution": "Reload and retry."
+    },
+    "settings.import_invalid": {
+      "title": "Invalid settings file",
+      "cause": "Format or version mismatch.",
+      "resolution": "Use a file exported from FLAGSHIP."
+    },
+    "request.invalid": {
+      "title": "Invalid request",
+      "cause": "Missing or malformed fields.",
+      "resolution": "Check your input."
+    },
+    "not_found": {
+      "title": "Not found",
+      "cause": "The item does not exist.",
+      "resolution": "Check and try again."
+    },
+    "internal": {
+      "title": "Something went wrong",
+      "cause": "An unexpected internal error occurred.",
+      "resolution": "Retry later, or run diagnostics."
+    },
+    "connection.failed": {
+      "title": "Cannot reach server",
+      "cause": "Server may be down or the address is wrong.",
+      "resolution": "Check the address and run flagship doctor."
+    },
+    "connection.timeout": {
+      "title": "No response",
+      "cause": "The server took too long.",
+      "resolution": "Retry or increase --timeout."
+    },
+    "feature.not_implemented": {
+      "title": "Coming soon",
+      "cause": "This feature is planned.",
+      "resolution": "See the roadmap."
+    },
+    "note.conflict": {
+      "title": "Updated elsewhere",
+      "cause": "This note changed after you opened it.",
+      "resolution": "Reload and save again."
+    },
+    "import.unsupported": {
+      "title": "Unsupported file",
+      "cause": "This file type cannot be imported.",
+      "resolution": "Use Markdown, text, PDF, Word (.docx) or HTML."
+    },
+    "import.too_large": {
+      "title": "File too large",
+      "cause": "The limit is 25 MB.",
+      "resolution": "Split the file and try again."
+    },
+    "import.unreadable": {
+      "title": "Cannot read file",
+      "cause": "The file may be corrupted or password-protected.",
+      "resolution": "Save it in another format and retry."
+    },
+    "import.empty": {
+      "title": "No text found",
+      "cause": "The file may contain only images.",
+      "resolution": "Choose a file that contains text."
+    },
+    "provider.auth_failed": {
+      "title": "Invalid API key",
+      "cause": "The key is invalid or was revoked.",
+      "resolution": "Create a new key and paste it again."
+    },
+    "provider.no_credits": {
+      "title": "Out of credits",
+      "cause": "The account balance or key limit has been reached.",
+      "resolution": "Add credits or raise the key limit."
+    },
+    "provider.rate_limited": {
+      "title": "Too many requests",
+      "cause": "Too many requests in a short time.",
+      "resolution": "Wait a moment and retry."
+    },
+    "provider.unreachable": {
+      "title": "Cannot reach AI provider",
+      "cause": "Network or proxy settings may be wrong.",
+      "resolution": "Check your connection and Settings → Network."
+    },
+    "provider.timeout": {
+      "title": "No response from AI provider",
+      "cause": "The provider is slow to respond.",
+      "resolution": "Retry later."
+    },
+    "provider.bad_response": {
+      "title": "Unexpected response",
+      "cause": "The address may be wrong or the service is down.",
+      "resolution": "Check the address and retry later."
+    },
+    "provider.key_unreadable": {
+      "title": "Stored key unreadable",
+      "cause": "The encryption key (data/vault.key) may have changed.",
+      "resolution": "Enter the API key again."
+    },
+    "backup.no_database": {
+      "title": "Database not found",
+      "cause": "There is no database in the data folder.",
+      "resolution": "Restart FLAGSHIP and retry."
+    },
+    "backup.integrity_failed": {
+      "title": "Cannot create backup",
+      "cause": "The database integrity check failed.",
+      "resolution": "Run diagnostics and follow the steps."
+    },
+    "backup.invalid": {
+      "title": "Not a FLAGSHIP backup",
+      "cause": "The file format is not valid.",
+      "resolution": "Choose a backup (.zip) created by FLAGSHIP."
+    },
+    "backup.too_new": {
+      "title": "Backup from a newer version",
+      "cause": "This backup was created by a newer FLAGSHIP.",
+      "resolution": "Update FLAGSHIP, then restore."
+    },
+    "backup.corrupted": {
+      "title": "Backup is damaged",
+      "cause": "Parts of the file are missing or modified.",
+      "resolution": "Choose another backup."
+    },
+    "index.vec_unavailable": {
+      "title": "Vector search unavailable",
+      "cause": "This Python cannot load the database extension.",
+      "resolution": "Start FLAGSHIP via FLAGSHIP.command, or check diagnostics."
+    },
+    "index.local_unavailable": {
+      "title": "Local embedding unavailable",
+      "cause": "Required components are missing.",
+      "resolution": "Restart FLAGSHIP to install them."
+    },
+    "index.model_download_failed": {
+      "title": "Cannot download the model",
+      "cause": "Internet or proxy settings may be wrong.",
+      "resolution": "Check the connection and retry later."
+    },
+    "index.external_blocked": {
+      "title": "External sending is disabled",
+      "cause": "Privacy settings forbid sending content to external AI.",
+      "resolution": "Use This Mac or Ollama, or review the privacy settings."
+    },
+    "index.no_provider": {
+      "title": "OpenRouter not connected",
+      "cause": "OpenRouter must be connected to build the index there.",
+      "resolution": "Connect it in Settings → AI Providers."
+    },
+    "provider.ollama_unreachable": {
+      "title": "Cannot reach Ollama",
+      "cause": "Ollama may not be running.",
+      "resolution": "Start the Ollama app and retry."
+    },
+    "provider.model_missing": {
+      "title": "Model not found",
+      "cause": "The model has not been downloaded yet.",
+      "resolution": "Use Get Model to download it."
+    }
+  },
+  "diagnostics": {
+    "status": {
+      "ok": "OK",
+      "warning": "Warning",
+      "error": "Error",
+      "unconfigured": "Not configured"
+    }
+  },
+  "modes": {
+    "essential": "Essential",
+    "professional": "Professional",
+    "expert": "Expert"
+  },
+  "scopes": {
+    "system": "System",
+    "user": "User",
+    "device": "Device"
+  },
+  "effects": {
+    "restart": "Restart required",
+    "reindex": "Reindex required"
+  }
+}

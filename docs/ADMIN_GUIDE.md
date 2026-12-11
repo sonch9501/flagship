@@ -1,0 +1,11 @@
+# 管理者ガイド（Phase 0 版）
+- 初期化: Core 起動時のセットアップ用コードで `flagship setup`。
+- ポリシー固定: `flagship config set <key> <value> --scope system --lock`。一般利用者は上書き不可。
+- 危険な変更（TLS 検証オフ、外部AI送信の全許可 等）は確認が必要。自動化では `--yes` を明示。
+- 監査: 設定変更・ログイン（失敗含む）・エクスポート・診断は `audit_log` に記録。設定差分は `flagship config history`。
+- バックアップ: 設定 → バックアップ（または `flagship backup create`）。保存先は `data/backups/`。自動バックアップは「自動バックアップ」をオンにし、頻度と保存期間を設定。
+- 復元: 一覧の「復元」または `flagship restore <ID|ファイル>`。直前の状態は `pre-restore` として自動保存されるので、誤って復元してもそれを復元すれば戻せます。復元後は再ログインが必要です。
+- 別の Mac へ移す: バックアップをダウンロード → 移行先で FLAGSHIP をセットアップ → 「ファイルから復元…」。
+- ナレッジだけを持ち出す: 「ナレッジを Markdown で書き出す」または `flagship export`。
+- 設定の取り消し: 変更履歴の「この変更を取り消す」または `flagship config rollback <ver>`。
+- 更新手順: Phase 3 で整備。

@@ -1,0 +1,597 @@
+{
+  "categories": {
+    "general": "一般",
+    "appearance": "外観",
+    "display": "ディスプレイ",
+    "accessibility": "アクセシビリティ",
+    "workspace": "保存とカテゴリ",
+    "editor": "エディター",
+    "search": "検索",
+    "ai_providers": "AIサービス",
+    "model_routing": "AIルーティング",
+    "rag": "資料を使ったAI回答（RAG）",
+    "opencode": "OpenCode",
+    "agents": "エージェント",
+    "api_mcp": "API・MCP",
+    "automation": "自動化",
+    "notifications": "通知",
+    "storage": "データ管理",
+    "backup": "バックアップ",
+    "security": "セキュリティ",
+    "privacy": "プライバシー",
+    "network": "ネットワーク",
+    "performance": "パフォーマンス",
+    "cli": "CLI・ターミナル",
+    "diagnostics": "システム診断",
+    "updates": "アップデート",
+    "about": "FLAGSHIPについて"
+  },
+  "settings": {
+    "general.ui_mode": {
+      "label": "操作モード",
+      "description": "Essential（かんたん）・Professional（詳細）・Expert（上級）から選びます。モードを変えてもセキュリティの設定は変わりません。",
+      "options": {
+        "essential": "Essential",
+        "professional": "Professional",
+        "expert": "Expert"
+      }
+    },
+    "general.language": {
+      "label": "表示言語",
+      "description": "画面に表示する言語を選びます。",
+      "options": {
+        "ja": "日本語",
+        "en": "English"
+      }
+    },
+    "general.timezone": {
+      "label": "タイムゾーン",
+      "description": "日時の表示と定期実行の基準になります。"
+    },
+    "general.startup_view": {
+      "label": "起動時の画面",
+      "description": "FLAGSHIPを開いたときに最初に表示する画面です。",
+      "options": {
+        "home": "ホーム",
+        "search": "検索",
+        "notes": "メモ"
+      }
+    },
+    "appearance.theme": {
+      "label": "テーマ",
+      "description": "画面の明るさを選びます。「システムに合わせる」がおすすめです。",
+      "options": {
+        "system": "自動",
+        "light": "ライト",
+        "dark": "ダーク",
+        "oled_black": "OLED Black"
+      }
+    },
+    "appearance.liquid_glass": {
+      "label": "Liquid Glass風エフェクト",
+      "description": "ナビゲーションに透明感と奥行きを加えます。"
+    },
+    "appearance.glass_opacity": {
+      "label": "ガラスの透明度",
+      "description": "数値が大きいほど背景が透けにくくなります。"
+    },
+    "appearance.accent_color": {
+      "label": "アクセントカラー",
+      "description": "ボタンや選択中の項目に使う色です。"
+    },
+    "display.hdr": {
+      "label": "HDR表示",
+      "description": "対応ディスプレイで明るい部分をより鮮やかに表示します。",
+      "options": {
+        "auto": "自動",
+        "on": "オン",
+        "off": "オフ"
+      }
+    },
+    "display.color_space": {
+      "label": "色空間",
+      "description": "P3対応ディスプレイではより広い色域で表示します。",
+      "options": {
+        "auto": "自動",
+        "srgb": "sRGB",
+        "display_p3": "Display P3"
+      }
+    },
+    "display.animation": {
+      "label": "アニメーション",
+      "description": "画面切り替えの動きの量を調整します。",
+      "options": {
+        "full": "標準",
+        "reduced": "控えめ",
+        "off": "オフ"
+      }
+    },
+    "accessibility.text_scale": {
+      "label": "文字サイズ",
+      "description": "画面全体の文字の大きさを調整します。"
+    },
+    "accessibility.high_contrast": {
+      "label": "コントラストを上げる",
+      "description": "文字と背景の差をはっきりさせます。"
+    },
+    "accessibility.reduce_motion": {
+      "label": "視覚効果を減らす",
+      "description": "動きや透明効果を控えめにします。"
+    },
+    "workspace.default_category": {
+      "label": "既定のカテゴリ",
+      "description": "新しいメモを保存する場所です。"
+    },
+    "editor.autosave": {
+      "label": "自動保存",
+      "description": "入力中の内容を自動で保存します。"
+    },
+    "editor.autosave_interval_sec": {
+      "label": "自動保存の間隔（秒）",
+      "description": "保存する間隔です。短いほど安全ですが負荷が増えます。"
+    },
+    "editor.line_numbers": {
+      "label": "行番号",
+      "description": "エディターに行番号を表示します。"
+    },
+    "search.max_results": {
+      "label": "検索結果の件数",
+      "description": "一度に表示する検索結果の数です。"
+    },
+    "search.scope": {
+      "label": "検索範囲",
+      "description": "検索の対象にする資料の種類です。",
+      "options": {
+        "all": "すべて",
+        "notes": "メモ",
+        "documents": "資料"
+      }
+    },
+    "ai_providers.enabled": {
+      "label": "AIを使う",
+      "description": "オフでもメモと検索は利用できます。"
+    },
+    "ai_providers.monthly_budget_usd": {
+      "label": "月の利用上限（USD）",
+      "description": "AIサービスの利用料金がこの金額を超えないよう制限します。空欄は上限なし。"
+    },
+    "model_routing.strategy": {
+      "label": "AIの選び方",
+      "description": "回答の品質・速さ・料金・プライバシーのどれを優先するかを選びます。",
+      "options": {
+        "balanced": "バランス",
+        "quality": "品質",
+        "speed": "速度",
+        "cost": "料金",
+        "privacy": "プライバシー"
+      }
+    },
+    "rag.top_k": {
+      "label": "参照する資料の数（Top-K）",
+      "description": "AIが回答に使う資料の断片の数です。"
+    },
+    "rag.chunk_size": {
+      "label": "資料の分割サイズ",
+      "description": "資料をAI検索用に分割する大きさです。変更すると検索データの作り直しが必要です。"
+    },
+    "rag.chunk_overlap": {
+      "label": "分割の重なり",
+      "description": "分割した資料どうしの重なりの量です。変更すると検索データの作り直しが必要です。"
+    },
+    "opencode.endpoint": {
+      "label": "OpenCodeの接続先アドレス",
+      "description": "OpenCodeサーバーのURLです。"
+    },
+    "opencode.execution_permission": {
+      "label": "OpenCodeの実行権限",
+      "description": "エージェントによるコマンド実行の承認方法です。",
+      "options": {
+        "disabled": "実行しない",
+        "approve_each": "毎回承認",
+        "workspace_only": "作業フォルダ内は自動"
+      }
+    },
+    "agents.approval_policy": {
+      "label": "エージェントの承認方針",
+      "description": "AIが操作を行う前に承認を求める範囲です。",
+      "options": {
+        "always": "常に承認",
+        "sensitive_only": "重要な操作のみ"
+      }
+    },
+    "api_mcp.token_ttl_days": {
+      "label": "APIトークンの有効期限（日）",
+      "description": "発行したAPIトークンが使える日数です。"
+    },
+    "automation.enabled": {
+      "label": "自動化",
+      "description": "定期実行やトリガーを有効にします。"
+    },
+    "notifications.enabled": {
+      "label": "通知",
+      "description": "完了やエラーをお知らせします。"
+    },
+    "storage.data_dir": {
+      "label": "データの保存先",
+      "description": "資料やデータベースを保存するフォルダです。"
+    },
+    "backup.enabled": {
+      "label": "自動バックアップ",
+      "description": "データのバックアップを自動で作成します。"
+    },
+    "backup.frequency": {
+      "label": "バックアップの頻度",
+      "description": "バックアップを作成する間隔です。",
+      "options": {
+        "daily": "毎日",
+        "weekly": "毎週"
+      }
+    },
+    "backup.retention_days": {
+      "label": "バックアップの保存期間（日）",
+      "description": "古いバックアップを削除するまでの日数です。"
+    },
+    "security.session_timeout_min": {
+      "label": "自動ログアウト（分）",
+      "description": "操作がない場合にログアウトするまでの時間です。"
+    },
+    "security.require_mfa": {
+      "label": "二段階認証を必須にする",
+      "description": "ログイン時に追加の確認を求めます。"
+    },
+    "privacy.external_ai_sending": {
+      "label": "外部AIへの送信",
+      "description": "資料の内容を外部のAIサービスへ送ってよいかを決めます。",
+      "options": {
+        "disabled": "送信しない",
+        "ask": "毎回確認する",
+        "allowed": "許可する"
+      }
+    },
+    "privacy.telemetry": {
+      "label": "利用状況の送信",
+      "description": "製品改善のための匿名の利用状況を送信します。"
+    },
+    "network.proxy_url": {
+      "label": "プロキシ",
+      "description": "社内ネットワークで必要な場合に設定します。"
+    },
+    "network.proxy_password": {
+      "label": "プロキシのパスワード",
+      "description": "保存後は表示されません。"
+    },
+    "network.timeout_sec": {
+      "label": "接続の待ち時間（秒）",
+      "description": "外部サービスの応答を待つ時間です。"
+    },
+    "network.tls_verify": {
+      "label": "通信の証明書確認（TLS）",
+      "description": "安全な通信のため、通常はオンのままにします。"
+    },
+    "performance.cache_size_mb": {
+      "label": "キャッシュ容量（MB）",
+      "description": "高速化のために使う一時領域の大きさです。"
+    },
+    "performance.max_concurrency": {
+      "label": "同時処理数",
+      "description": "同時に実行する処理の上限です。"
+    },
+    "cli.theme": {
+      "label": "ターミナルのテーマ",
+      "description": "CLI・TUIの配色です。",
+      "options": {
+        "titanium_dark": "Titanium Dark",
+        "silver_light": "Silver Light",
+        "oled_black": "OLED Black"
+      }
+    },
+    "cli.output_format": {
+      "label": "CLIの出力形式",
+      "description": "rich（装飾あり）、plain（装飾なし）、json（機械処理用）。",
+      "options": {
+        "rich": "装飾あり",
+        "plain": "装飾なし",
+        "json": "JSON"
+      }
+    },
+    "updates.channel": {
+      "label": "更新チャンネル",
+      "description": "安定版か先行版かを選びます。",
+      "options": {
+        "stable": "安定版",
+        "beta": "ベータ版"
+      }
+    },
+    "updates.auto_check": {
+      "label": "更新の自動確認",
+      "description": "新しいバージョンを自動で確認します。"
+    },
+    "search.semantic": {
+      "label": "意味で検索（ベクトル検索）",
+      "description": "言い回しが違っても、意味が近いメモや資料を見つけます。オンにすると検索データを作成します。"
+    },
+    "search.embedding_provider": {
+      "label": "検索データを作る場所",
+      "description": "「このMac」は資料を外に出さず無料。「Ollama」はこのMacのOllamaを使用。「OpenRouter」は精度が高めですが本文を外部に送信します。",
+      "options": {
+        "local": "このMac",
+        "ollama": "Ollama",
+        "openrouter": "OpenRouter"
+      }
+    },
+    "search.embedding_model_local": {
+      "label": "このMacで使うモデル",
+      "description": "初回にモデルをダウンロードします（約200MB〜2GB）。",
+      "options": {
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": "MiniLM-L12（軽量・推奨）",
+        "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": "MPNet（中）",
+        "intfloat/multilingual-e5-large": "E5 Large（高精度・重い）"
+      }
+    },
+    "search.embedding_model_ollama": {
+      "label": "Ollama のモデル",
+      "description": "埋め込み用のモデル名。日本語には bge-m3 がおすすめです。"
+    },
+    "search.embedding_model_openrouter": {
+      "label": "OpenRouter のモデル",
+      "description": "埋め込み用のモデルID。"
+    }
+  },
+  "errors": {
+    "auth.required": {
+      "title": "ログインが必要です",
+      "cause": "ログインしていないか、ログインの有効期限が切れています。",
+      "resolution": "もう一度ログインしてください。"
+    },
+    "auth.invalid_credentials": {
+      "title": "ログインできませんでした",
+      "cause": "ユーザー名またはパスワードが正しくない可能性があります。",
+      "resolution": "入力内容を確認して、もう一度お試しください。"
+    },
+    "auth.forbidden": {
+      "title": "この操作は許可されていません",
+      "cause": "この操作には管理者の権限が必要です。",
+      "resolution": "管理者に依頼してください。"
+    },
+    "setup.already_initialized": {
+      "title": "セットアップは完了しています",
+      "cause": "初期セットアップはすでに実行されています。",
+      "resolution": "ログインして利用を開始してください。"
+    },
+    "setup.invalid_token": {
+      "title": "セットアップ用コードが正しくありません",
+      "cause": "コードの入力ミスか、期限切れの可能性があります。",
+      "resolution": "サーバーに表示されたセットアップ用コードを確認してください。"
+    },
+    "setup.required": {
+      "title": "初期セットアップが必要です",
+      "cause": "FLAGSHIPはまだセットアップされていません。",
+      "resolution": "セットアップを開始してください（flagship setup）。"
+    },
+    "settings.unknown_key": {
+      "title": "設定項目が見つかりません",
+      "cause": "指定した設定項目は存在しません。",
+      "resolution": "設定名を確認してください。"
+    },
+    "settings.invalid_value": {
+      "title": "入力した値は使用できません",
+      "cause": "値の形式または範囲が正しくありません。",
+      "resolution": "説明に表示された範囲で入力してください。"
+    },
+    "settings.scope_not_allowed": {
+      "title": "この範囲では変更できません",
+      "cause": "この設定は指定した適用範囲では変更できません。",
+      "resolution": "別の適用範囲を選んでください。"
+    },
+    "settings.locked_by_policy": {
+      "title": "管理者により固定されています",
+      "cause": "この設定は管理者のポリシーで固定されています。",
+      "resolution": "変更が必要な場合は管理者に依頼してください。"
+    },
+    "settings.confirmation_required": {
+      "title": "確認が必要な変更です",
+      "cause": "この変更は安全性や動作に大きく影響します。",
+      "resolution": "内容を確認したうえで、確認付きで再実行してください。"
+    },
+    "settings.version_conflict": {
+      "title": "ほかの変更と重なりました",
+      "cause": "設定を開いた後に別の場所で変更されています。",
+      "resolution": "最新の内容を読み込んでから、もう一度変更してください。"
+    },
+    "settings.import_invalid": {
+      "title": "読み込めない設定ファイルです",
+      "cause": "ファイルの形式が正しくないか、別バージョンの可能性があります。",
+      "resolution": "FLAGSHIPから書き出したファイルを指定してください。"
+    },
+    "request.invalid": {
+      "title": "入力内容に誤りがあります",
+      "cause": "必要な項目が不足しているか、形式が正しくありません。",
+      "resolution": "入力内容を確認してください。"
+    },
+    "not_found": {
+      "title": "見つかりませんでした",
+      "cause": "指定した項目は存在しないか、削除されています。",
+      "resolution": "内容を確認してください。"
+    },
+    "internal": {
+      "title": "問題が発生しました",
+      "cause": "FLAGSHIP内部で予期しないエラーが発生しました。",
+      "resolution": "しばらくしてから再試行してください。解決しない場合はシステム診断を実行してください。"
+    },
+    "connection.failed": {
+      "title": "サーバーに接続できません",
+      "cause": "サーバーが起動していないか、接続先アドレスが正しくない可能性があります。",
+      "resolution": "接続先を確認し、flagship doctor で診断してください。"
+    },
+    "connection.timeout": {
+      "title": "応答がありません",
+      "cause": "サーバーの応答に時間がかかっています。",
+      "resolution": "しばらくしてから再試行するか、--timeout を長くしてください。"
+    },
+    "feature.not_implemented": {
+      "title": "この機能は準備中です",
+      "cause": "この機能は今後のバージョンで提供予定です。",
+      "resolution": "ロードマップを確認してください。"
+    },
+    "note.conflict": {
+      "title": "ほかの場所で更新されています",
+      "cause": "このメモは開いた後に別の画面で変更されました。",
+      "resolution": "最新の内容を読み込んでから、もう一度保存してください。"
+    },
+    "import.unsupported": {
+      "title": "この形式は取り込めません",
+      "cause": "対応していないファイル形式です。",
+      "resolution": "Markdown・テキスト・PDF・Word（.docx）・HTML のファイルを選んでください。"
+    },
+    "import.too_large": {
+      "title": "ファイルが大きすぎます",
+      "cause": "取り込めるのは 25MB までです。",
+      "resolution": "ファイルを分割してから取り込んでください。"
+    },
+    "import.unreadable": {
+      "title": "ファイルを読み取れません",
+      "cause": "ファイルが壊れているか、パスワードで保護されている可能性があります。",
+      "resolution": "別の形式で保存し直してから取り込んでください。"
+    },
+    "import.empty": {
+      "title": "文字が見つかりません",
+      "cause": "画像だけのPDFなど、文字情報を含まないファイルの可能性があります。",
+      "resolution": "文字を含むファイルを選んでください。"
+    },
+    "provider.auth_failed": {
+      "title": "APIキーが正しくありません",
+      "cause": "入力したAPIキーが無効か、削除されています。",
+      "resolution": "AIサービスの管理画面で新しいキーを発行し、貼り付け直してください。"
+    },
+    "provider.no_credits": {
+      "title": "クレジットが不足しています",
+      "cause": "AIサービスの残高、またはキーの利用上限に達しています。",
+      "resolution": "AIサービスの管理画面でクレジットを追加するか、上限を見直してください。"
+    },
+    "provider.rate_limited": {
+      "title": "リクエストが多すぎます",
+      "cause": "短時間に多くのリクエストが送られました。",
+      "resolution": "しばらく待ってから再試行してください。"
+    },
+    "provider.unreachable": {
+      "title": "AIサービスに接続できません",
+      "cause": "ネットワークまたはプロキシの設定に問題がある可能性があります。",
+      "resolution": "インターネット接続と、設定 → ネットワーク を確認してください。"
+    },
+    "provider.timeout": {
+      "title": "AIサービスの応答がありません",
+      "cause": "AIサービスの応答に時間がかかっています。",
+      "resolution": "しばらくしてから再試行してください。"
+    },
+    "provider.bad_response": {
+      "title": "AIサービスから予期しない応答がありました",
+      "cause": "接続先アドレスが正しくないか、サービス側で障害が起きている可能性があります。",
+      "resolution": "接続先を確認し、時間をおいて再試行してください。"
+    },
+    "provider.key_unreadable": {
+      "title": "保存したAPIキーを読み取れません",
+      "cause": "暗号化キー（data/vault.key）が変更された可能性があります。",
+      "resolution": "APIキーを入力し直してください。"
+    },
+    "backup.no_database": {
+      "title": "データベースが見つかりません",
+      "cause": "保存先にデータベースがありません。",
+      "resolution": "FLAGSHIP を起動し直してから再試行してください。"
+    },
+    "backup.integrity_failed": {
+      "title": "バックアップを作成できません",
+      "cause": "データベースの整合性チェックに失敗しました。",
+      "resolution": "システム診断を実行し、表示された手順に従ってください。"
+    },
+    "backup.invalid": {
+      "title": "FLAGSHIP のバックアップではありません",
+      "cause": "ファイルの形式が正しくありません。",
+      "resolution": "FLAGSHIP で作成したバックアップ（.zip）を選んでください。"
+    },
+    "backup.too_new": {
+      "title": "新しいバージョンのバックアップです",
+      "cause": "このバックアップは、より新しい FLAGSHIP で作成されています。",
+      "resolution": "FLAGSHIP を更新してから復元してください。"
+    },
+    "backup.corrupted": {
+      "title": "バックアップが壊れています",
+      "cause": "ファイルの一部が欠けているか、内容が変更されています。",
+      "resolution": "別のバックアップを選んでください。"
+    },
+    "index.vec_unavailable": {
+      "title": "ベクトル検索を利用できません",
+      "cause": "この環境の Python がデータベース拡張の読み込みに対応していません。",
+      "resolution": "FLAGSHIP.command から起動し直してください。解決しない場合はシステム診断を確認してください。"
+    },
+    "index.local_unavailable": {
+      "title": "このMacでの計算を利用できません",
+      "cause": "必要な部品が入っていません。",
+      "resolution": "FLAGSHIP を再起動すると自動で準備されます。"
+    },
+    "index.model_download_failed": {
+      "title": "モデルをダウンロードできません",
+      "cause": "インターネット接続またはプロキシの設定に問題がある可能性があります。",
+      "resolution": "接続を確認して、しばらくしてから再試行してください。"
+    },
+    "index.external_blocked": {
+      "title": "外部への送信が禁止されています",
+      "cause": "プライバシー設定で外部AIへの送信が「送信しない」になっています。",
+      "resolution": "検索データを作る場所を「このMac」か「Ollama」にするか、プライバシー設定を見直してください。"
+    },
+    "index.no_provider": {
+      "title": "OpenRouter が接続されていません",
+      "cause": "OpenRouter で検索データを作るには接続が必要です。",
+      "resolution": "設定 → AIサービス で OpenRouter を接続してください。"
+    },
+    "provider.ollama_unreachable": {
+      "title": "Ollama に接続できません",
+      "cause": "Ollama が起動していない可能性があります。",
+      "resolution": "Ollama アプリを起動してから再試行してください。"
+    },
+    "provider.model_missing": {
+      "title": "モデルが見つかりません",
+      "cause": "指定したモデルがまだダウンロードされていません。",
+      "resolution": "「モデルを取得」でダウンロードしてください。"
+    }
+  },
+  "diagnostics": {
+    "status": {
+      "ok": "正常",
+      "warning": "注意",
+      "error": "異常",
+      "unconfigured": "未設定"
+    }
+  },
+  "modes": {
+    "essential": "Essential（かんたん）",
+    "professional": "Professional（詳細）",
+    "expert": "Expert（上級）"
+  },
+  "scopes": {
+    "system": "システム全体",
+    "user": "ユーザー",
+    "device": "このデバイス"
+  },
+  "effects": {
+    "restart": "反映には再起動が必要です",
+    "reindex": "検索データの作り直しが必要です"
+  },
+  "glossary": {
+    "RAG": "保存した資料を使ってAIに質問",
+    "Embedding": "AI検索用のデータ変換",
+    "LLM Provider": "利用するAIサービス",
+    "API Key": "AIサービスの接続キー",
+    "Endpoint": "接続先アドレス",
+    "Temperature": "回答の創造性",
+    "Context Window": "AIが一度に理解できる情報量",
+    "Token Limit": "AIの回答量",
+    "Reindex": "検索データを作り直す",
+    "Fallback": "接続できない場合の代替AI",
+    "Ingestion": "資料の取り込み",
+    "Agent": "作業を支援するAI",
+    "Backup": "データのバックアップ",
+    "RBAC": "利用者ごとのアクセス権限",
+    "Audit Log": "操作履歴",
+    "HTTP 401": "接続情報を確認してください"
+  }
+}

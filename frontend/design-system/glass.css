@@ -1,0 +1,45 @@
+/* ---------- Liquid Glass material ---------- */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(26px) saturate(190%) brightness(1.04);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--r, 22px);
+}
+.glass--thin { background: var(--glass-tint-thin); }
+.glass--clear { background: color-mix(in srgb, var(--glass-tint-thin) 55%, transparent); }
+.glass--refract { background: color-mix(in srgb, var(--glass-tint) 72%, transparent); }
+.glass--refract.glass--thin, .glass--refract.glass--clear { background: color-mix(in srgb, var(--glass-tint-thin) 60%, transparent); }
+.glass__defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+/* Rim: a hairline that is brighter where light hits (top) and dimmer underneath, like a lit lens edge. */
+.glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  padding: 1px;
+  background:
+    linear-gradient(180deg, var(--glass-rim-top), var(--glass-rim) 22%, var(--glass-rim-bottom) 60%, var(--glass-rim) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* Specular: a soft highlight that tracks the pointer across all glass surfaces. */
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(260px circle at var(--px, -999px) var(--py, -999px), var(--specular), transparent 62%) fixed;
+  opacity: 0.0; mix-blend-mode: soft-light; transition: opacity var(--dur-2) var(--ease-out);
+}
+.glass:hover::after { opacity: 0.9; }
+.glass > * { position: relative; z-index: 2; }
+.glass > .glass__defs { position: absolute; }
+
+/* Interactive glass: lifts and becomes a lens on press (Liquid Glass "materialize" behaviour). */
+.glass--interactive { transition: transform var(--dur-2) var(--spring-bouncy), box-shadow var(--dur-2) var(--ease-out), background var(--dur-2); cursor: pointer; }
+.glass--interactive:hover { transform: translateY(-0.5px) scale(1.01); }
+.glass--interactive:active { transform: scale(1.06); transition-duration: var(--dur-1); }
+
+[data-glass="off"] .glass, [data-glass="off"] .glass--refract {
+  -webkit-backdrop-filter: none; backdrop-filter: none !important;
+  background: var(--bg-raised);
+}
+[data-glass="off"] .glass::after { display: none; }

@@ -1,0 +1,120 @@
+/* FLAGSHIP Liquid — design tokens.
+   Hierarchy follows Apple's Liquid Glass guidance: glass is reserved for the navigation / control layer
+   that floats above content; content itself sits on calm, opaque grouped surfaces. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --accent: #0a84ff;
+  --accent-contrast: #ffffff;
+  --text-scale: 1;
+  --glass-opacity: 0.65;            /* user setting appearance.glass_opacity */
+
+  /* Springs (CSS linear() approximations of critically-damped / lightly-bouncy springs) */
+  --spring-snappy: linear(0, 0.0447, 0.1586, 0.3076, 0.4627, 0.6052 23.3%, 0.7256, 0.8215, 0.8932, 0.9437 47.7%, 0.9771, 0.9963 66.7%, 1.0051, 1.0076 84.5%, 1);
+  --spring-bouncy: linear(0, 0.0618, 0.2224, 0.4385, 0.6624, 0.8571, 1.0001 31.8%, 1.0802, 1.1046, 1.0886 48.4%, 1.0485, 1.0126 64.6%, 0.9931, 0.9895 80.9%, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 180ms; --dur-2: 320ms; --dur-3: 560ms;
+
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px; --r-pill: 999px;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+}
+
+/* ---------- Dark (default) ---------- */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --bg-raised: #15171a;
+  --group: rgba(255, 255, 255, 0.045);
+  --group-strong: rgba(255, 255, 255, 0.07);
+  --separator: rgba(255, 255, 255, 0.08);
+  --text: #f5f5f7;
+  --text-2: rgba(245, 245, 247, 0.66);
+  --text-3: rgba(245, 245, 247, 0.42);
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill-2: rgba(120, 120, 128, 0.16);
+
+  --glass-tint: rgba(28, 30, 34, var(--glass-opacity));
+  --glass-tint-thin: rgba(36, 38, 44, calc(var(--glass-opacity) * 0.55));
+  --glass-rim-top: rgba(255, 255, 255, 0.34);
+  --glass-rim: rgba(255, 255, 255, 0.10);
+  --glass-rim-bottom: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 0.5px 0 rgba(255,255,255,.04), 0 10px 30px -8px rgba(0,0,0,.55), 0 2px 8px -2px rgba(0,0,0,.35);
+  --specular: rgba(255, 255, 255, 0.22);
+
+  --ok: #30d158; --warn: #ffd60a; --err: #ff453a; --muted: #8e8e93;
+}
+
+/* ---------- OLED Black ---------- */
+[data-theme="oled_black"] {
+  --bg: #000;
+  --bg-raised: #0a0a0b;
+  --group: rgba(255, 255, 255, 0.035);
+  --glass-tint: rgba(10, 10, 12, var(--glass-opacity));
+  --glass-tint-thin: rgba(14, 14, 16, calc(var(--glass-opacity) * 0.6));
+}
+
+/* ---------- Light ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f2f4;
+  --bg-raised: #ffffff;
+  --group: rgba(255, 255, 255, 0.78);
+  --group-strong: #ffffff;
+  --separator: rgba(0, 0, 0, 0.08);
+  --text: #1d1d1f;
+  --text-2: rgba(29, 29, 31, 0.64);
+  --text-3: rgba(29, 29, 31, 0.40);
+  --fill: rgba(120, 120, 128, 0.16);
+  --fill-2: rgba(120, 120, 128, 0.10);
+
+  --glass-tint: rgba(250, 250, 252, calc(var(--glass-opacity) * 0.85));
+  --glass-tint-thin: rgba(255, 255, 255, calc(var(--glass-opacity) * 0.45));
+  --glass-rim-top: rgba(255, 255, 255, 0.95);
+  --glass-rim: rgba(255, 255, 255, 0.55);
+  --glass-rim-bottom: rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 0.5px 0 rgba(0,0,0,.04), 0 12px 32px -10px rgba(0,0,0,.18), 0 2px 6px -2px rgba(0,0,0,.08);
+  --specular: rgba(255, 255, 255, 0.75);
+
+  --ok: #28a745; --warn: #c99700; --err: #e5332a;
+}
+
+/* Wide-gamut & HDR displays: richer accent and brighter specular rims (Display P3). */
+@media (color-gamut: p3) {
+  :root { --ok: color(display-p3 0.25 0.84 0.39); --err: color(display-p3 1 0.29 0.24); }
+}
+@media (dynamic-range: high) {
+  .glass::after { dynamic-range-limit: no-limit; }
+  :root { --specular: color(display-p3 1 1 1 / 0.34); }
+}
+
+[data-contrast="high"] {
+  --text-2: color-mix(in srgb, var(--text) 86%, transparent);
+  --text-3: color-mix(in srgb, var(--text) 70%, transparent);
+  --separator: color-mix(in srgb, var(--text) 26%, transparent);
+  --glass-tint: color-mix(in srgb, var(--bg-raised) 94%, transparent);
+  --glass-rim: color-mix(in srgb, var(--text) 40%, transparent);
+}
+
+[data-motion="reduced"], [data-motion="off"] { --dur-1: 1ms; --dur-2: 1ms; --dur-3: 1ms; }
+@media (prefers-reduced-motion: reduce) { :root { --dur-1: 1ms; --dur-2: 1ms; --dur-3: 1ms; } }
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-opacity: 0.96 !important; }
+}
+
+* { box-sizing: border-box; }
+html { font-size: calc(16px * var(--text-scale)); -webkit-text-size-adjust: 100%; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
+  font-size: 0.875rem; line-height: 1.5; letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  font-feature-settings: "palt" 1; overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
+.mono { font-family: var(--font-mono); font-size: 0.92em; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

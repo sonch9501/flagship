@@ -1,0 +1,31 @@
+# 開発・Self-hosted 用。非エンジニア向けにはインストーラー（Phase 3）が同等の構成を自動で用意する。
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: flagship
+      POSTGRES_USER: flagship
+      POSTGRES_PASSWORD: ${FLAGSHIP_DB_PASSWORD:?set FLAGSHIP_DB_PASSWORD in .env}
+    volumes:
+      - flagship-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flagship"]
+      interval: 5s
+      retries: 10
+  core:
+    build: ./backend
+    environment:
+      FLAGSHIP_DATABASE_URL: postgresql+psycopg://flagship:${FLAGSHIP_DB_PASSWORD}@db:5432/flagship
+      FLAGSHIP_DATA_DIR: /data
+      FLAGSHIP_SHARED_DIR: /app/shared
+    volumes:
+      - flagship-data:/data
+      - ./shared:/app/shared:ro
+    ports:
+      - "127.0.0.1:8000:8000"   # 既定ではローカルのみ公開。外部公開は TLS 終端の後ろで行う
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  flagship-db:
+  flagship-data:
